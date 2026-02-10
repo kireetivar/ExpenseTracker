@@ -1,0 +1,7 @@
+{
+    "amount": 100.50,
+    "description": "Grocery shopping",
+    "date": "2023-10-27",
+    "type": "EXPENSE",
+    "category": "Food"
+}
