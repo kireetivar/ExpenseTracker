@@ -20,7 +20,7 @@ import com.learning.expense_tracker.service.BudgetService;
 import jakarta.validation.Valid;
 
 @RestController
-@RequestMapping("/api/budget")
+@RequestMapping("/api/budgets")
 public class BudgetController {
     private final BudgetService budgetService;
 
@@ -34,8 +34,13 @@ public class BudgetController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Budget> getBudget(@PathVariable long id) {
-        return ResponseEntity.ok(budgetService.getBudget(id));
+    public ResponseEntity<Budget> getBudget(@PathVariable Long id) {
+        try {
+            var budget = budgetService.getBudget(id);
+            return ResponseEntity.ok(budget);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 
     @GetMapping
@@ -44,7 +49,7 @@ public class BudgetController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteBudget(@PathVariable long id) {
+    public ResponseEntity<Void> deleteBudget(@PathVariable Long id) {
         try {
             budgetService.deleteBudget(id);
             return ResponseEntity.noContent().build();
@@ -54,7 +59,12 @@ public class BudgetController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Budget> updateBudget(@PathVariable long id, @RequestBody @Valid Budget budget) {
-        return ResponseEntity.ok(budgetService.updateBudget(id, budget));
+    public ResponseEntity<Budget> updateBudget(@PathVariable Long id, @RequestBody @Valid Budget budget) {
+        try {
+            var updateBudget = budgetService.updateBudget(id, budget);
+            return ResponseEntity.ok(updateBudget);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
 }

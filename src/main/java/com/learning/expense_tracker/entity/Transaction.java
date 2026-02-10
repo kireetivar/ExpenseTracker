@@ -20,13 +20,13 @@ import jakarta.validation.constraints.NotBlank;
 public class Transaction {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id;
+    private Long id;
 
-    @NotNull(message = "Amount cannot be null")
+    @NotNull(message = "Amount is required")
     @Positive(message = "Amount must be positive")
     private BigDecimal amount;
 
-    @NotBlank(message = "Description can't be empty")
+    @NotBlank(message = "Description is required")
     private String description;
 
     @NotNull(message = "Date is required")
@@ -36,5 +36,6 @@ public class Transaction {
     @Enumerated(EnumType.STRING)
     private TransactionType type;
 
+    @NotBlank(message = "Category is required")
     private String category;
 }

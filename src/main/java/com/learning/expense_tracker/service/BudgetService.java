@@ -12,7 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 @Service
 @Slf4j
 public class BudgetService {
-    public final BudgetRepository budgetRepository;
+    private final BudgetRepository budgetRepository;
 
     public BudgetService(BudgetRepository budgetRepository) {
         this.budgetRepository = budgetRepository;
@@ -20,13 +20,13 @@ public class BudgetService {
 
     public Budget createBudget(Budget budget) {
         if(budget == null) {
-            log.warn("Error while saving budget Budget can be null");
-            throw new IllegalArgumentException("Budget can be null");
+            log.warn("Error while saving budget Budget cannot be null");
+            throw new IllegalArgumentException("Budget cannot be null");
         }
         return budgetRepository.save(budget);
     }
 
-    public void deleteBudget(long id) {
+    public void deleteBudget(Long id) {
         if(!budgetRepository.existsById(id)) {
             log.warn("Cannot delete budget with id: " + id);
             throw new IllegalArgumentException("Budget not found with id : " + id);
@@ -34,20 +34,16 @@ public class BudgetService {
         budgetRepository.deleteById(id);
     }
 
-    public Budget getBudget(long id) {
-        return budgetRepository.findById(id).orElseThrow(() -> new RuntimeException("Budget not found with id: " + id));
+    public Budget getBudget(Long id) {
+        return budgetRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Budget not found with id: " + id));
     }
 
     public List<Budget> getAllBudgets() {
         return budgetRepository.findAll();
     }
 
-    public Budget updateBudget(long id, Budget budget) {
-        if(!budgetRepository.existsById(id)) {
-            log.warn("Cannot update budget with id: " + id);
-            throw new IllegalArgumentException("Budget not found with id : " + id);
-        }
-        Budget existingBudget = budgetRepository.findById(id).get();
+    public Budget updateBudget(Long id, Budget budget) {
+        var existingBudget = budgetRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Budget not found with id: " + id));
         existingBudget.setAmount(budget.getAmount());
         existingBudget.setCategory(budget.getCategory());
         existingBudget.setStartDate(budget.getStartDate());

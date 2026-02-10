@@ -24,23 +24,33 @@ public class TransactionService {
             log.warn("Cannot create a null transaction");
             throw new IllegalArgumentException("Transaction cannot be null");
         }
-        return java.util.Objects.requireNonNull(transactionRepository.save(transaction));
+        return transactionRepository.save(transaction);
     }
 
     public List<Transaction> getAllTransactions() {
         return transactionRepository.findAll();
     }
 
-    public Transaction getTransactionById(long id) {
+    public Transaction getTransactionById(Long id) {
         return transactionRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Transaction not found with id: " + id));
+                .orElseThrow(() -> new IllegalArgumentException("Transaction not found with id: " + id));
     }
 
-    public void deleteTransaction(long id) {
+    public void deleteTransaction(Long id) {
         if (!transactionRepository.existsById(id)) {
             log.warn("Cannot delete a transaction with id: " + id);
             throw new IllegalArgumentException("Transaction not found with id: " + id);
         }
         transactionRepository.deleteById(id);
+    }
+
+    public Transaction updateTransaction(Long id, Transaction transaction) {
+        Transaction existingTransaction = transactionRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Transaction not found with id: " + id));
+        existingTransaction.setAmount(transaction.getAmount());
+        existingTransaction.setCategory(transaction.getCategory());
+        existingTransaction.setDate(transaction.getDate());
+        existingTransaction.setDescription(transaction.getDescription());
+        return transactionRepository.save(existingTransaction);
     }
 }
