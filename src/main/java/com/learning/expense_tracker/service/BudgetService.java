@@ -28,7 +28,7 @@ public class BudgetService {
 
     public void deleteBudget(Long id) {
         if(!budgetRepository.existsById(id)) {
-            log.warn("Cannot delete budget with id: " + id);
+            log.warn("Cannot delete budget with id: {}", id);
             throw new IllegalArgumentException("Budget not found with id : " + id);
         }
         budgetRepository.deleteById(id);

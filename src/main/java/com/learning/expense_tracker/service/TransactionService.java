@@ -38,7 +38,7 @@ public class TransactionService {
 
     public void deleteTransaction(Long id) {
         if (!transactionRepository.existsById(id)) {
-            log.warn("Cannot delete a transaction with id: " + id);
+            log.warn("Cannot delete a transaction with id: {}", id);
             throw new IllegalArgumentException("Transaction not found with id: " + id);
         }
         transactionRepository.deleteById(id);
@@ -51,6 +51,7 @@ public class TransactionService {
         existingTransaction.setCategory(transaction.getCategory());
         existingTransaction.setDate(transaction.getDate());
         existingTransaction.setDescription(transaction.getDescription());
+        existingTransaction.setType(transaction.getType());
         return transactionRepository.save(existingTransaction);
     }
 }
